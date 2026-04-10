@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="screen-orientation" content="portrait">
+    <meta name="orientation" content="portrait">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Agendamento Manicure Sheyla</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div id="bloqueio-rotacao">
+        <div class="conteudo-bloqueio">
+            <div class="icone-rotacao"></div>
+            <p>Gire o celular para usar na vertical</p>
+        </div>
+    </div>
+
+    <div class="vidro-container">
+        <h1 class="titulo-app">Manicure Sheyla</h1>
+        <p class="endereco">
+            <a href="https://www.google.com/maps/search/?api=1&query=Rua+Antônio+Valente,+105+Jardim+Jaqueira+Caraguatatuba"
+                target="_blank" class="link-maps">
+                📍 Rua Antônio Valente, 105 • Interfone 2<br>
+                Jd. Jaqueira • Caraguatatuba • SP
+            </a>
+        </p>
+
+        <div class="tabela-precos">
+            <div class="item-servico"><span>Pé e mão</span> <span>R$ 60,00</span></div>
+            <div class="item-servico"><span>Pé</span> <span>R$ 32,00</span></div>
+            <div class="item-servico"><span>Mão</span> <span>R$ 32,00</span></div>
+            <p class="obs">✔ Incluso: cutilagem e esmaltação</p>
+        </div>
+
+        <div class="container-inputs">
+            <input type="text" id="nome_cliente" placeholder="Seu nome" class="input-estilo">
+
+            <select id="servico_escolhido" class="input-estilo">
+                <option value="">Escolha o serviço</option>
+                <option value="Pé e Mão">Pé e Mão - R$ 60,00</option>
+                <option value="Pé">Pé - R$ 32,00</option>
+                <option value="Mão">Mão - R$ 32,00</option>
+            </select>
+
+            <input type="date" id="data_cliente" class="input-estilo">
+            <input type="time" id="hora_cliente" class="input-estilo">
+        </div>
+
+        <button onclick="confirmarAgendamento()" class="btn-confirmar">
+            CONFIRMAR AGENDAMENTO
+        </button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

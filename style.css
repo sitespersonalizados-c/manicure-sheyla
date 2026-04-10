@@ -1,0 +1,252 @@
+html,
+body {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+    background: url('fundo-manicure.jpg') no-repeat center center;
+    background-size: cover;
+    background-attachment: fixed;
+
+    margin: 0;
+    /* Importante para não sobrar espaço nas bordas */
+    position: relative;
+    touch-action: manipulation;
+    -webkit-text-size-adjust: 100%;
+}
+
+.vidro-container {
+    background: rgba(255, 255, 255, 0.12);
+    /* Aumentei um pouco a opacidade para ler melhor no mobile */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 25px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 30px 20px;
+    /* Mais respiro lateral */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+    width: 92vw;
+    /* Um pouco mais largo no mobile */
+    max-width: 400px;
+    /* Um pouco mais largo no desktop */
+    margin: 20px auto;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.titulo-app {
+    color: #d11561;
+    margin-bottom: 5px;
+    font-size: 1.8rem;
+    /* Tamanho fixo maior */
+}
+
+.endereco {
+    font-size: 14px;
+    /* Aumentei de 13 para 14 */
+    color: #333;
+    margin-bottom: 25px;
+}
+
+/* Remove a cor azul de link e o sublinhado */
+.link-maps {
+    text-decoration: none;
+    color: #444;
+    /* Cor cinza que você já estava usando */
+    display: block;
+    /* Faz toda a área do endereço ser clicável */
+    transition: 0.3s;
+}
+
+/* Efeito visual quando passar o mouse (ou o dedo) */
+.link-maps:hover {
+    color: #d11561;
+    /* Muda para o rosa da marca ao tocar/passar o mouse */
+    transform: scale(1.02);
+    /* Dá um leve zoom para mostrar que é clicável */
+}
+
+.tabela-precos {
+    text-align: left;
+    margin-bottom: 25px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    padding-top: 15px;
+}
+
+.item-servico {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 1.1rem;
+    /* Preços maiores */
+    padding: 8px 0;
+    /* Mais espaço para clicar/ler */
+}
+
+.obs {
+    font-size: 14px;
+    font-style: italic;
+    color: #555;
+    margin-top: 5px;
+}
+
+.conteudo-bloqueio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* 🔥 ESSENCIAL */
+    text-align: center;
+    gap: 20px;
+    width: 100%;
+    height: 100%;
+}
+
+/* AJUSTE NOS INPUTS PARA MOBILE */
+.input-estilo {
+    width: 100%;
+    height: 50px;
+    /* Altura fixa para facilitar o toque */
+    padding: 12px 15px;
+    border-radius: 15px;
+    /* Arredondado mas nem tanto para caber texto */
+    border: 1px solid #ccc;
+    margin-bottom: 12px;
+    box-sizing: border-box;
+    font-size: 16px;
+    /* CRÍTICO: 16px evita zoom automático no iOS */
+    background: white;
+}
+
+/* Estilo para quando os campos estão um ao lado do outro ou focados */
+.input-estilo:focus {
+    border-color: #d11561;
+    outline: none;
+    box-shadow: 0 0 5px rgba(209, 21, 97, 0.2);
+}
+
+.btn-confirmar {
+    width: 100%;
+    padding: 18px;
+    /* Botão mais "gordinho" */
+    background-color: #d11561;
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    /* Deixa o botão mais imponente */
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(209, 21, 97, 0.4);
+    margin-top: 10px;
+    transition: transform 0.2s;
+}
+
+.btn-confirmar:active {
+    transform: scale(0.98);
+    /* Efeito de clique */
+}
+
+/* Ajuste fino para telas bem pequenas (iPhone SE, etc) */
+@media screen and (max-width: 360px) {
+    .titulo-app {
+        font-size: 1.5rem;
+    }
+
+    .vidro-container {
+        padding: 20px 15px;
+    }
+}
+
+@media screen and (max-width: 1024px) {
+    body {
+        background-attachment: scroll;
+    }
+}
+
+#bloqueio-rotacao {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(135deg, #ff4da6, #ff85c1);
+    color: #fff;
+
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    z-index: 9999;
+}
+
+/* ativado via JS */
+html.bloquear-rotacao #bloqueio-rotacao {
+    display: flex;
+}
+
+/* 🔒 BLOQUEIO CONTROLADO VIA JS */
+html.bloquear-rotacao #bloqueio-rotacao {
+    display: flex;
+}
+
+html.bloquear-rotacao body {
+    overflow: hidden;
+}
+
+/* 📱 Ícone do celular */
+.icone-rotacao {
+    width: 60px;
+    height: 100px;
+    border: 3px solid white;
+    border-radius: 15px;
+    position: relative;
+
+    /* 🔥 IMPORTANTE */
+    animation: girar 1.5s infinite ease-in-out;
+}
+
+/* Botão do celular */
+.icone-rotacao::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+/* 🔄 ANIMAÇÃO */
+@keyframes girar {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    40% {
+        transform: rotate(90deg);
+    }
+
+    60% {
+        transform: rotate(90deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
